@@ -1,0 +1,108 @@
+# Python 缓存和编译文件
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Git 相关
+.git
+.gitignore
+.gitattributes
+.gitmodules
+
+# IDE 和编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 测试文件
+tests/
+test_*.py
+*_test.py
+conftest.py
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 文档和说明文件
+*.md
+README*
+CHANGELOG*
+LICENSE*
+docs/
+documentation/
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+*.temp
+
+# 数据库文件（将重新创建）
+*.db
+*.sqlite
+*.sqlite3
+
+# 上传和输出文件
+uploads/
+output/
+exports/
+*.xlsx
+*.xls
+*.csv
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Docker 相关
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# CI/CD 相关
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# 本地配置
+.env
+.env.local
+.env.*.local
+config.local.*
+
+# 系统文件
+.node_modules
+.npm
+.yarn
+package-lock.json
+yarn.lock
+
+# 备份文件
+*.bak
+*.backup
+*.old
+
+# 压缩文件
+*.zip
+*.tar.gz
+*.rar
+
+# 其他工具文件
+Makefile
+Makefile.*

@@ -1,0 +1,153 @@
+# Instructions
+
+During your interaction with the user, if you find anything reusable in this project (e.g. version of a library, model name), especially about a fix to a mistake you made or a correction you received, you should take note in the `Lessons` section in the `.cursorrules` file so you will not make the same mistake again. 
+
+You should also use the `.cursorrules` file as a Scratchpad to organize your thoughts. Especially when you receive a new task, you should first review the content of the Scratchpad, clear old different task if necessary, first explain the task, and plan the steps you need to take to complete the task. You can use todo markers to indicate the progress, e.g.
+[X] Task 1
+[ ] Task 2
+
+Also update the progress of the task in the Scratchpad when you finish a subtask.
+Especially when you finished a milestone, it will help to improve your depth of task accomplishment to use the Scratchpad to reflect and plan.
+The goal is to help you maintain a big picture as well as the progress of the task. Always refer to the Scratchpad when you plan the next step.
+
+# Tools
+
+Note all the tools are in python3. So in the case you need to do batch processing, you can always consult the python files and write your own script.
+
+[NOTE TO CURSOR: Since no API key is configured, please ignore both the Screenshot Verification and LLM sections below.]
+[NOTE TO USER: If you have configured or plan to configure an API key in the future, simply delete these two notice lines to enable these features.]
+
+## Screenshot Verification
+
+The screenshot verification workflow allows you to capture screenshots of web pages and verify their appearance using LLMs. The following tools are available:
+
+1. Screenshot Capture:
+```bash
+venv/bin/python3 tools/screenshot_utils.py URL [--output OUTPUT] [--width WIDTH] [--height HEIGHT]
+```
+
+2. LLM Verification with Images:
+```bash
+venv/bin/python3 tools/llm_api.py --prompt "Your verification question" --provider {openai|anthropic} --image path/to/screenshot.png
+```
+
+Example workflow:
+```python
+from screenshot_utils import take_screenshot_sync
+from llm_api import query_llm
+
+# Take a screenshot
+
+screenshot_path = take_screenshot_sync('https://example.com', 'screenshot.png')
+
+# Verify with LLM
+
+response = query_llm(
+    "What is the background color and title of this webpage?",
+    provider="openai",  # or "anthropic"
+    image_path=screenshot_path
+)
+print(response)
+```
+
+## LLM
+
+You always have an LLM at your side to help you with the task. For simple tasks, you could invoke the LLM by running the following command:
+```
+venv/bin/python3 ./tools/llm_api.py --prompt "What is the capital of France?" --provider "anthropic"
+```
+
+The LLM API supports multiple providers:
+- OpenAI (default, model: gpt-4o)
+- Azure OpenAI (model: configured via AZURE_OPENAI_MODEL_DEPLOYMENT in .env file, defaults to gpt-4o-ms)
+- DeepSeek (model: deepseek-chat)
+- Anthropic (model: claude-3-sonnet-20240229)
+- Gemini (model: gemini-pro)
+- Local LLM (model: Qwen/Qwen2.5-32B-Instruct-AWQ)
+
+But usually it's a better idea to check the content of the file and use the APIs in the `tools/llm_api.py` file to invoke the LLM if needed.
+
+## Web browser
+
+You could use the `tools/web_scraper.py` file to scrape the web.
+```bash
+venv/bin/python3 ./tools/web_scraper.py --max-concurrent 3 URL1 URL2 URL3
+```
+This will output the content of the web pages.
+
+## Search engine
+
+You could use the `tools/search_engine.py` file to search the web.
+```bash
+venv/bin/python3 ./tools/search_engine.py "your search keywords"
+```
+This will output the search results in the following format:
+```
+URL: https://example.com
+Title: This is the title of the search result
+Snippet: This is a snippet of the search result
+```
+If needed, you can further use the `web_scraper.py` file to scrape the web page content.
+
+# Lessons
+
+## User Specified Lessons
+
+- 在Python脚本中要正确处理国际字符，设置stdout的编码为UTF-8
+- 对Excel文件进行分析时，需要注意列名的存在性与数据类型转换
+- 计算市场集中度指标如HHI时，需要先计算各个参与者的市场份额，再计算市场份额平方和
+- 在数据分析时，先做好预处理和异常情况的处理
+- 处理包含特殊字符的列名时（如空格、括号等），需要特别注意字符串比较问题
+- 从文件名提取元数据时需要使用精确的正则表达式模式，避免误匹配其他数字或字符
+- 新品应当根据上架天数（小于180天）来定义，而不是简单地依据评分数量
+- 市场集中度应通过头部商品占比计算，如：商品集中度 = 销量前10的商品总销量 / 所有商品总销量
+
+### 新增经验（避免BrokenPipeError）
+- 在 Streamlit 或无可用 stderr 的环境中，直接 `print(..., file=sys.stderr)` 可能触发 BrokenPipeError，应封装 `safe_stderr_print` 并统一替换。
+
+## Cursor learned
+
+- 处理Excel数据源文件需要使用pandas库
+- 在分析德语关键词数据时需要正确处理UTF-8编码
+- 从文件名中提取元数据可以使用正则表达式
+- 在计算市场指标时，需要考虑数据缺失的情况
+- 处理中文Excel文件时，需要特别注意列名的空格和特殊字符问题
+
+# Scratchpad
+
+## 修改输出格式任务
+
+### 任务目标
+[X] 修改analyze_market.py中的输出格式
+[X] 修改app.py中的显示格式
+[X] 确保新格式包含所有要求的指标
+[X] 识别无法计算的指标并告知用户
+
+### 新输出格式要求
+用户要求的输出格式包含以下指标：
+月销售量、月销售额、销售额/销量趋势图、搜索量趋势图、平均价格、平均销量、平均销售额、平均评分数量、平均星级、中位数价格、中位数评分数量、中位数星级、FBA占比、FBM占比、AMZ占比、商品集中度、品牌集中度、卖家集中度、本地卖家占比、中国卖家占比、平均上架天数、新品数量、新品占比、新品平均价格、新品平均销售额、新品平均评分数量、新品平均星级、退货率、搜索购买比、A+比例
+
+### 修改计划
+[X] 分析现有代码结构
+[X] 修改analyze_market.py中的输出格式
+[X] 修改app.py中的显示格式
+[X] 识别无法计算的指标
+[X] 测试修改后的功能
+
+### 无法计算的指标
+根据现有数据源，以下指标可能无法计算：
+- 销售额/销量趋势图（需要时间序列数据）
+- 搜索量趋势图（需要搜索量历史数据）
+- 退货率（数据源中无此字段）
+- 搜索购买比（需要搜索量和购买量数据）
+- A+比例（需要A+内容标识）
+- 本地卖家占比（需要卖家地理位置数据）
+
+### 修改完成情况
+[X] 已修改analyze_market.py，按照用户要求的格式重新组织输出数据
+[X] 已修改app.py中的显示格式，更新了分类和字段名映射
+[X] 已识别无法计算的指标并在输出中标记为"N/A"
+[X] 已更新数据库保存逻辑以适配新的字段名
+[X] 已测试修改后的功能，确保模块能正常导入和运行
+[X] 已修复format_number函数中的字符串格式化错误
+[X] 已添加safe_stderr_print并替换所有stderr打印以避免BrokenPipeError
